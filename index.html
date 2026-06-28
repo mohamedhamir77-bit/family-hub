@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Family Hub</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <div class="logo">🏡</div>
+      <h1>Family Hub</h1>
+      <p>Enter the family PIN to continue.</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Family PIN" maxlength="8" />
+      <button id="loginBtn">Enter</button>
+      <small>Default PIN for v0.1 is <b>1234</b>. Change it in Settings.</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div>
+        <h1>Family Hub</h1>
+        <p id="syncStatus">Starting…</p>
+      </div>
+      <button id="logoutBtn" class="ghost">Lock</button>
+    </header>
+
+    <main>
+      <section id="home" class="view active">
+        <h2>Today</h2>
+        <div class="grid dashboard">
+          <button class="dash-card" data-goto="tasks"><span>✅</span><b id="taskCount">0</b><small>Open tasks</small></button>
+          <button class="dash-card" data-goto="shopping"><span>🛒</span><b id="shopCount">0</b><small>Shopping</small></button>
+          <button class="dash-card" data-goto="prayers"><span>🕌</span><b id="prayerCount">0/5</b><small>My prayers</small></button>
+          <button class="dash-card" data-goto="notices"><span>📌</span><b id="noticeCount">0</b><small>Pinned notices</small></button>
+        </div>
+        <div class="panel">
+          <h3>Quick add task</h3>
+          <form id="quickTaskForm" class="row-form">
+            <input id="quickTaskText" placeholder="e.g. Take bins out" required />
+            <select id="quickTaskMember"></select>
+            <button>Add</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tasks" class="view">
+        <div class="section-title"><h2>Tasks</h2><button id="addTaskBtn">Add task</button></div>
+        <form id="taskForm" class="card-form hidden">
+          <input id="taskText" placeholder="Task name" required />
+          <select id="taskMember"></select>
+          <select id="taskCategory"><option>Daily</option><option>School</option><option>Family</option></select>
+          <button>Save task</button>
+        </form>
+        <div id="tasksList" class="list"></div>
+      </section>
+
+      <section id="shopping" class="view">
+        <div class="section-title"><h2>Shopping</h2></div>
+        <form id="shoppingForm" class="row-form">
+          <input id="shoppingText" placeholder="Add shopping item" required />
+          <button>Add</button>
+        </form>
+        <h3>To buy</h3><div id="shoppingList" class="list"></div>
+        <h3>Bought today</h3><div id="boughtList" class="list muted-list"></div>
+        <button id="clearBoughtBtn" class="ghost danger">Clear bought</button>
+      </section>
+
+      <section id="prayers" class="view">
+        <h2>Islamic tracker</h2>
+        <label>Member</label><select id="prayerMember"></select>
+        <div id="prayerBoxes" class="prayer-grid"></div>
+        <form id="extraDeedForm" class="card-form">
+          <h3>Extra deed / note</h3>
+          <input id="deedText" placeholder="Qur'an, dua, dhikr, note…" required />
+          <button>Add time-stamped note</button>
+        </form>
+        <div id="deedsList" class="list"></div>
+      </section>
+
+      <section id="notices" class="view">
+        <div class="section-title"><h2>Notice Board</h2></div>
+        <form id="noticeForm" class="card-form">
+          <input id="noticeTitle" placeholder="Notice title" required />
+          <textarea id="noticeBody" placeholder="Details"></textarea>
+          <label><input id="noticePinned" type="checkbox" checked /> Pin to top</label>
+          <button>Post notice</button>
+        </form>
+        <div id="noticesList" class="list"></div>
+      </section>
+
+      <section id="family" class="view">
+        <div class="section-title"><h2>Family members</h2></div>
+        <form id="memberForm" class="row-form">
+          <input id="memberName" placeholder="Name" required />
+          <select id="memberRole"><option value="parent">Parent</option><option value="child">Child</option></select>
+          <button>Add</button>
+        </form>
+        <div id="membersList" class="list"></div>
+      </section>
+
+      <section id="settings" class="view">
+        <h2>Settings</h2>
+        <div class="panel">
+          <h3>Family PIN</h3>
+          <input id="newPin" type="password" inputmode="numeric" placeholder="New PIN" />
+          <button id="savePinBtn">Save PIN on this app</button>
+          <p class="note">v0.1 stores the PIN on each device. Cloud admin security comes later before full family use.</p>
+        </div>
+        <div class="panel"><h3>Install</h3><p>iPhone: Safari → Share → Add to Home Screen. Android: Chrome → Install app.</p></div>
+      </section>
+    </main>
+
+    <nav class="tabs">
+      <button data-tab="home" class="active">🏠<span>Home</span></button>
+      <button data-tab="tasks">✅<span>Tasks</span></button>
+      <button data-tab="prayers">🕌<span>Islamic</span></button>
+      <button data-tab="shopping">🛒<span>Shop</span></button>
+      <button data-tab="notices">📌<span>Notices</span></button>
+      <button data-tab="family">👥<span>Family</span></button>
+      <button data-tab="settings">⚙️<span>Settings</span></button>
+    </nav>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
