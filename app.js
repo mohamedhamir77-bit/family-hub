@@ -3,7 +3,7 @@ import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gsta
 import { getFirestore, enableIndexedDbPersistence, collection, addDoc, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC_PKByJUilRc5i86N9Qoc-ExNC9yU2WAY",
+  apiKey: "AIzaSyC_PKBvJUilRc5i86N9Qoc-ExNC9vU2WAY",
   authDomain: "family-hub-9b455.firebaseapp.com",
   projectId: "family-hub-9b455",
   storageBucket: "family-hub-9b455.firebasestorage.app",
